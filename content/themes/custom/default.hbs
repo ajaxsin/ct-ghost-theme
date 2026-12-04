@@ -45,7 +45,89 @@
 
         document.documentElement.className = `has-${textColor}-text`;
     </script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.12.3/tocbot.css">
+<style>
+.gh-content {
+    position: relative;
+}
 
+.gh-toc {
+    font-size: 1.45rem;
+    line-height: 1.45;
+}
+
+.gh-toc > .toc-list {
+    position: relative;
+    padding-left: 14px;
+    margin: 0;
+}
+
+.toc-list {
+    overflow: hidden;
+    list-style: none;
+}
+
+.gh-toc .toc-list-item + .toc-list-item {
+    margin-top: 6px;
+}
+
+.gh-toc .toc-link {
+    display: block;
+    color: var(--color-secondary-text);
+    text-decoration: none;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.gh-toc .toc-link:hover,
+.gh-toc .is-active-link {
+    color: var(--color-darker-gray);
+}
+
+.gh-toc .is-active-link::before {
+    background-color: var(--ghost-accent-color);
+}
+
+/* Inline TOC styling on viewports where the left gutter is too narrow for a sidebar */
+@media (max-width: 1499px) {
+    .gh-sidebar {
+        grid-column: main;
+        margin-bottom: 12px;
+    }
+
+    .gh-toc:not(:empty) {
+        padding: 18px 22px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background-color: var(--color-lighter-gray);
+    }
+}
+
+/* Floating left sidebar TOC only when there is enough space outside the 1040px content column */
+@media (min-width: 1500px) {
+    .gh-sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin-top: 0;
+        padding: 0 32px 0 var(--container-gap);
+        grid-column: full-start / main-start;
+        pointer-events: none;
+    }
+
+    .gh-toc {
+        position: sticky;
+        top: 32px;
+        max-width: 260px;
+        margin-left: auto;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        pointer-events: auto;
+    }
+}
+</style>
     {{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings, it should always be the last tag before the closing head tag --}}
     {{ghost_head}}
 
@@ -72,6 +154,20 @@
 <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
 <!-- End TrustBox script -->
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.12.3/tocbot.min.js"></script>
+{{! Initialize Tocbot after you load the script }}
+<script>
+    tocbot.init({
+        // Where to render the table of contents.
+        tocSelector: '.gh-toc',
+        // Where to grab the headings to build the table of contents.
+        contentSelector: '.gh-content',
+        // Which headings to grab inside of the contentSelector element.
+        headingSelector: 'h1, h2, h3, h4',
+        // Ensure correct positioning
+        hasInnerContainers: true,
+    });
+</script>
 {{!-- Ghost outputs required functional scripts with this tag, it should always be the last thing before the closing body tag --}}
 {{ghost_foot}}
 
